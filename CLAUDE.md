@@ -25,5 +25,10 @@ Personal dotfiles for setting up new Macs. The repo is public.
 - conventional commits, all lowercase: `fix: handle gz files in extract`
 - one logical change per commit
 
+## Issues and branches
+- open an issue before starting a change
+- name branches `type/<issue number>/short-name`: `fix/16/bat-style`
+- put `closes #<issue number>` in the pr body so merging closes the issue
+
 ## Corrections
 When corrected on something that will come up again, propose a line for this file.
