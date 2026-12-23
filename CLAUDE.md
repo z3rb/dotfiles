@@ -29,6 +29,8 @@ Personal dotfiles for setting up new Macs. The repo is public.
 - open an issue before starting a change
 - name branches `type/<issue number>/short-name`: `fix/16/bat-style`
 - put `closes #<issue number>` in the pr body so merging closes the issue
+- title prs as conventional commits
+- when opening a pr, label it by type: `feat` → `enhancement`, `fix` → `bug`, `docs` → `documentation`, other types use their own name; create missing labels
 
 ## Corrections
 When corrected on something that will come up again, propose a line for this file.
