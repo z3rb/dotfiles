@@ -1,0 +1,49 @@
+name: label pr
+
+# pull_request_target gives a write token for fork prs too. keep this safe:
+# never check out or run code from the pr, and pass the title through env.
+on:
+  pull_request_target:
+    types: [opened, edited, reopened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: label by conventional commit type
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^)]*\))?!?: '
+          if [[ ! "$TITLE" =~ $pattern ]]; then
+            echo "title is not a conventional commit, skipping"
+            exit 0
+          fi
+
+          case "${BASH_REMATCH[1]}" in
+            feat) label=enhancement ;;
+            fix) label=bug ;;
+            docs) label=documentation ;;
+            *) label="${BASH_REMATCH[1]}" ;;
+          esac
+
+          # fails harmlessly when the label already exists
+          gh label create "$label" --repo "$REPO" 2>/dev/null || true
+
+          # drop a stale type label if the title's type changed
+          type_labels=" enhancement bug documentation style refactor perf test build ci chore revert "
+          gh api "repos/$REPO/issues/$NUMBER/labels" --jq '.[].name' |
+            while IFS= read -r old; do
+              if [[ "$old" != "$label" && "$type_labels" == *" $old "* ]]; then
+                gh api -X DELETE "repos/$REPO/issues/$NUMBER/labels/$old" >/dev/null
+              fi
+            done
+
+          gh api "repos/$REPO/issues/$NUMBER/labels" -f "labels[]=$label" >/dev/null
