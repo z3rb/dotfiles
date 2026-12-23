@@ -4,12 +4,14 @@ eza
 fzf
 gh
 git
+gitleaks
 jless
 jq
 lua
 opentofu
 ripgrep
 ruff
+shellcheck
 starship
 stow
 tealdeer
