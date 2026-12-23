@@ -6,10 +6,23 @@ PKG_DIR="${0:A:h}/packages"
 FORMULAE_FILE="${PKG_DIR}/formulae.txt"
 CASKS_FILE="${PKG_DIR}/casks.txt"
 
+# Put an installed Homebrew on PATH (Apple Silicon, then Intel)
+load_brew() {
+  local brew_bin
+  for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [[ -x "$brew_bin" ]]; then
+      eval "$("$brew_bin" shellenv)"
+      return 0
+    fi
+  done
+}
+
 # Ensure Homebrew
+load_brew
 if ! command -v brew &>/dev/null; then
   echo "> Installing Homebrew..."
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  load_brew
 elif ! brew doctor &>/dev/null; then
   echo "> Updating Homebrew..."
   brew update
