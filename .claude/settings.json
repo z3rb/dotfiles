@@ -8,10 +8,12 @@
       "Bash(git diff *)",
       "Bash(git log *)",
       "Bash(brew info *)",
-      "Bash(brew search *)"
+      "Bash(brew search *)",
+      "Bash(make check)"
     ],
     "ask": [
-      "Bash(make *)",
+      "Bash(make)",
+      "Bash(make bootstrap*)",
       "Bash(./brew.sh *)",
       "Bash(./macos.sh *)",
       "Bash(brew install *)",
