@@ -23,9 +23,9 @@ extract() {
   case "$1" in
     *.tar.gz|*.tgz) tar -xzf "$1" ;;
     *.tar.bz2|*.tbz2) tar -xjf "$1" ;;
-    *.tar.xz|.txz) tar -xJf "$1" ;;
+    *.tar.xz|*.txz) tar -xJf "$1" ;;
     *.zip) unzip "$1" ;;
-    *gz) unzip "$1" ;;
+    *.gz) gunzip -k "$1" ;;
     *) echo "> Unsupported archive: $1" ;;
   esac
 }
@@ -67,7 +67,7 @@ zipit() {
 
   case "$archive" in
     *.zip) ;;
-    *) archive = "${archive}.zip" ;;
+    *) archive="${archive}.zip" ;;
   esac
 
   zip -r "$archive" "$@" -x '*.DS_Store' -x '__MACOSX/*'
