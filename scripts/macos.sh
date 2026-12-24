@@ -1,14 +1,6 @@
 #!/usr/bin/env zsh
 set -euo pipefail
 
-# XCode
-echo "> Installing XCode..."
-if ! xcode-select -p &>/dev/null; then
-    xcode-select --install
-else
-    echo "XCode already installed."
-fi
-
 # Finder
 echo "> Setting Finder defaults..."
 defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
