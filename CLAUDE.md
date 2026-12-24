@@ -3,12 +3,11 @@
 Personal dotfiles for setting up new Macs. The repo is public.
 
 ## Layout
-- `zsh/`: Stow package, linked into `$HOME`
-- `.config/`, `.gitconfig`, `.wezterm.lua`: not linked by Stow yet
+- `shared/<tool>/`: one Stow package per tool, mirroring `$HOME`
+- `scripts/`: `brew.sh`, `link.sh`, `macos.sh`, `check.sh`
 - `packages/formulae.txt`, `packages/casks.txt`: Homebrew lists, one name per line
-- `brew.sh`: installs and upgrades those lists
-- `macos.sh`: macOS `defaults` settings
-- `Makefile`: `make` runs `macos.sh`, then `brew.sh`; `make check` runs `scripts/check.sh`
+- `bootstrap.sh`: new Mac setup, runs brew, link and macos
+- `Makefile`: `make` runs `bootstrap.sh`; also `brew`, `link`, `macos`, `check`
 
 ## Checks
 - run `make check` before committing: shell syntax, shellcheck for bash, secret scan
@@ -18,7 +17,7 @@ Personal dotfiles for setting up new Macs. The repo is public.
 ## Rules
 - never commit secrets, work hostnames, account ids or employer-specific config
 - machine-specific values go in untracked files such as `~/.gitconfig.local`
-- don't run `make` (bootstrap), `brew.sh`, `macos.sh` or `stow` to test a change; they modify the Mac
+- don't run `bootstrap.sh`, `make` (except `make check`), `scripts/brew.sh`, `link.sh`, `macos.sh` or `stow` to test a change; they modify the Mac
 - ask before adding a package or changing a security setting
 
 ## Commits
