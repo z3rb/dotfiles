@@ -18,6 +18,14 @@ for package in $packages; do
   for source in "$STOW_DIR/$package"/**/*(.DN); do
     [[ "$source:t" == .DS_Store ]] && continue
     target="$HOME/${source#$STOW_DIR/$package/}"
+
+    # remove links left by the old layout ($REPO/zsh), which now point nowhere
+    if [[ -L "$target" ]]; then
+      dest="$(readlink "$target")"
+      [[ "$dest" == /* ]] || dest="${target:h}/$dest"
+      [[ "${dest:a}" == "$REPO/zsh/"* ]] && rm "$target"
+    fi
+
     [[ -f "$target" && ! -L "$target" && "${target:A}" != "${source:A}" ]] || continue
     mv "$target" "$target.bak.$stamp"
     echo "> Backed up $target to $target.bak.$stamp"

@@ -19,10 +19,3 @@ git name, email and other machine-specific settings in `~/.gitconfig.local`.
 | `make link` | link configs into your home folder |
 | `make macos` | apply macOS settings |
 | `make check` | check scripts and scan for secrets |
-
-## Upgrading from the old layout
-If you linked `zsh` before this layout, unlink it **before** pulling:
-
-```sh
-cd ~/dotfiles && stow -D zsh && git pull && make link
-```
