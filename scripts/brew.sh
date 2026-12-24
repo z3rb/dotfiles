@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Set paths for package lists
-PKG_DIR="${0:A:h}/packages"
+PKG_DIR="${0:A:h:h}/packages"
 FORMULAE_FILE="${PKG_DIR}/formulae.txt"
 CASKS_FILE="${PKG_DIR}/casks.txt"
 
