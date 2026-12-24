@@ -8,7 +8,6 @@ gitleaks
 jless
 jq
 lua
-opentofu
 ripgrep
 ruff
 shellcheck

@@ -45,4 +45,3 @@ killall Dock
 # Other
 echo "> Setting other defaults..."
 defaults write com.apple.AdLib allowApplePersonalizedAdvertising -bool false
-defaults write com.apple.LaunchServices LSQuarantine -bool false
