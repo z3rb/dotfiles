@@ -6,3 +6,5 @@ cursor-style-blink = false
 shell-integration-features = no-cursor
 background-opacity = 0.9
 background-blur = 10
+# option acts as alt, so fzf option-c works
+macos-option-as-alt = true
