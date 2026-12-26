@@ -17,6 +17,5 @@ tealdeer
 tenv
 uv
 zoxide
-zsh-autocomplete
 zsh-autosuggestions
 zsh-syntax-highlighting
