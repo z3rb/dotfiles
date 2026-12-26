@@ -5,8 +5,8 @@ Personal dotfiles for setting up new Macs. The repo is public.
 ## Layout
 - `shared/<tool>/`: one Stow package per tool, mirroring `$HOME`
 - `scripts/`: `brew.sh`, `link.sh`, `macos.sh`, `check.sh`
-- `packages/formulae.txt`, `packages/casks.txt`: Homebrew lists, one name per line
-- `bootstrap.sh`: new Mac setup, runs brew, link and macos
+- `brew/Brewfile.{shared,work,play}`: Homebrew packages; a mac gets shared plus one profile
+- `bootstrap.sh work|play`: new Mac setup, runs brew, link and macos
 - `Makefile`: `make` runs `bootstrap.sh`; also `brew`, `link`, `macos`, `check`
 
 ## Checks

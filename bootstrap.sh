@@ -3,6 +3,15 @@
 set -euo pipefail
 
 REPO="${0:A:h}"
+PROFILE="${1:-}"
+
+if [[ -z "$PROFILE" && -f "$HOME/.config/dotfiles/profile" ]]; then
+  PROFILE="$(<"$HOME/.config/dotfiles/profile")"
+fi
+if [[ "$PROFILE" != (work|play) ]]; then
+  echo "usage: ./bootstrap.sh work|play" >&2
+  exit 1
+fi
 
 if ! xcode-select -p &>/dev/null; then
   echo "> Installing Command Line Tools (finish the dialog to continue)..."
@@ -10,7 +19,7 @@ if ! xcode-select -p &>/dev/null; then
   until xcode-select -p &>/dev/null; do sleep 10; done
 fi
 
-"$REPO/scripts/brew.sh"
+"$REPO/scripts/brew.sh" "$PROFILE"
 
 # brew.sh ran in its own shell, so put homebrew on PATH here for stow
 for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
