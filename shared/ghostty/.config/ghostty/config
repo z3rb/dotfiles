@@ -1,0 +1,8 @@
+theme = Catppuccin Macchiato
+font-family = FiraCode Nerd Font Mono
+adjust-cell-height = 20%
+cursor-style = bar
+cursor-style-blink = false
+shell-integration-features = no-cursor
+background-opacity = 0.9
+background-blur = 10

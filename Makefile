@@ -5,10 +5,10 @@ SHELL := /bin/zsh
 default: bootstrap
 
 bootstrap:
-	@./bootstrap.sh
+	@./bootstrap.sh $(PROFILE)
 
 brew:
-	@./scripts/brew.sh
+	@./scripts/brew.sh $(PROFILE)
 
 link:
 	@./scripts/link.sh
