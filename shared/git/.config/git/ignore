@@ -1,0 +1,6 @@
+# ignored in every repo. git reads this file by default
+.DS_Store
+.env
+.env.*
+!.env.example
+**/.claude/settings.local.json
