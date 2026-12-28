@@ -8,3 +8,8 @@ fi
 export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 {}'"
 
 export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
+
+export AWS_PAGER=""
+export TENV_AUTO_INSTALL=true
+export PATH="$PATH:$HOME/go/bin"
+export TEALDEER_CONFIG_DIR="$HOME/.config/tealdeer"
