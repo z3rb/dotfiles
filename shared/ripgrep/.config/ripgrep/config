@@ -1,0 +1,2 @@
+# lowercase searches ignore case; any capital makes them exact
+--smart-case
