@@ -16,7 +16,7 @@ mouse-hide-while-typing = true
 # cmd+` drops down a terminal from any app (needs accessibility permission)
 keybind = global:cmd+grave_accent=toggle_quick_terminal
 # carried over from the old wezterm setup
-font-size = 12
+font-size = 13
 adjust-cursor-thickness = 1
 adjust-underline-position = 2
 adjust-underline-thickness = 1
