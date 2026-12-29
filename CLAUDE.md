@@ -8,7 +8,8 @@ Personal dotfiles for setting up new Macs. The repo is public.
 - `brew/Brewfile.{shared,work,play}`: Homebrew packages; a mac gets shared plus one profile
 - `macos/defaults.sh`: macOS `defaults` settings
 - `scripts/`: `brew.sh`, `link.sh`, `check.sh`, run by `dot`
-- `.github/workflows/check.yml`: runs checks, linking and macos settings on macos
+- `.github/workflows/check.yml`: runs checks and linking on ubuntu
+- `.github/workflows/macos.yml`: runs linking and macos settings on macos when mac-related files change
 
 ## Checks
 - run `./dot check` before committing: shell syntax, shellcheck for bash, secret scan
