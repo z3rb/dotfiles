@@ -1,0 +1,34 @@
+name: macos
+
+# macos runners can queue for a long time, so only run when it matters
+on:
+  pull_request:
+    paths: &paths
+      - dot
+      - scripts/**
+      - macos/**
+      - home/zsh/**
+      - .github/workflows/macos.yml
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: install tools
+        run: brew install stow
+      - name: link into an empty home folder, twice
+        run: |
+          export HOME="$RUNNER_TEMP/home"
+          mkdir -p "$HOME"
+          ./dot link
+          ./dot link
+          zsh -ic 'whence mkcd && echo shell loaded'
+      - name: apply macos settings
+        run: ./dot macos

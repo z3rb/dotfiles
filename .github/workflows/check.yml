@@ -9,14 +9,17 @@ permissions:
   contents: read
 
 jobs:
-  macos:
-    runs-on: macos-latest
+  check:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # gitleaks scans history
+      # homebrew gives the same tool versions a mac gets
       - name: install tools
-        run: brew install shellcheck gitleaks stow
+        run: |
+          /home/linuxbrew/.linuxbrew/bin/brew install zsh shellcheck gitleaks stow
+          echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
       - name: check scripts and scan for secrets
         run: ./dot check
       - name: link into an empty home folder, twice
@@ -26,5 +29,3 @@ jobs:
           ./dot link
           ./dot link
           zsh -ic 'whence mkcd && echo shell loaded'
-      - name: apply macos settings
-        run: ./dot macos
