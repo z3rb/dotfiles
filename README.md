@@ -1,24 +1,43 @@
 # dotfiles
-Stores configuration files for visual and functional enhancements.
+Mac setup: Homebrew packages, tool configs and macOS settings, linked with Stow.
 
 ## New Mac
 ```sh
 xcode-select --install   # wait for it to finish
 git clone https://github.com/z3rb/dotfiles ~/dotfiles
-cd ~/dotfiles && ./bootstrap.sh work      # or: play
+cd ~/dotfiles && ./dot setup work      # or: play
 ```
 
-The profile is remembered, so later `make` commands don't need it. To change it,
-run `make brew PROFILE=play`. Packages are listed in `brew/`.
+Then keep your name and email out of this public repo:
 
-Existing config files in the way are renamed to `*.bak.<timestamp>`. Put your
-git name, email and other machine-specific settings in `~/.gitconfig.local`.
+```sh
+git config --file ~/.gitconfig.local user.name "Your Name"
+git config --file ~/.gitconfig.local user.email "you@example.com"
+```
 
-## Commands
+## Daily commands
 | Command | What it does |
 |---|---|
-| `make` | everything `bootstrap.sh` does |
-| `make brew` | install and upgrade packages |
-| `make link` | link configs into your home folder |
-| `make macos` | apply macOS settings |
-| `make check` | check scripts and scan for secrets |
+| `dot update` | pull, install packages and relink |
+| `dot brew [work\|play]` | install and upgrade packages |
+| `dot link` | link configs into your home folder |
+| `dot macos` | apply macOS settings |
+| `dot check` | check scripts and scan for secrets |
+
+## Layout
+| Path | Contents |
+|---|---|
+| `home/<tool>/` | one Stow package per tool, mirroring your home folder |
+| `brew/` | `Brewfile.shared`, `.work` and `.play` |
+| `macos/defaults.sh` | macOS settings |
+| `scripts/` | what `dot` runs |
+
+## Adding a tool
+1. add a `brew` or `cask` line to a file in `brew/`
+2. put its config in `home/<tool>/`, at the path it has under your home folder
+3. run `dot brew && dot link`
+
+## Machine-specific settings
+Use `~/.zshrc.local` and `~/.gitconfig.local`. Neither is tracked.
+
+Existing files in the way of a link are renamed to `*.bak.<timestamp>`.

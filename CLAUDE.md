@@ -3,21 +3,22 @@
 Personal dotfiles for setting up new Macs. The repo is public.
 
 ## Layout
-- `shared/<tool>/`: one Stow package per tool, mirroring `$HOME`
-- `scripts/`: `brew.sh`, `link.sh`, `macos.sh`, `check.sh`
+- `dot`: the entry point (`setup`, `update`, `brew`, `link`, `macos`, `check`)
+- `home/<tool>/`: one Stow package per tool, mirroring `$HOME`
 - `brew/Brewfile.{shared,work,play}`: Homebrew packages; a mac gets shared plus one profile
-- `bootstrap.sh work|play`: new Mac setup, runs brew, link and macos
-- `Makefile`: `make` runs `bootstrap.sh`; also `brew`, `link`, `macos`, `check`
+- `macos/defaults.sh`: macOS `defaults` settings
+- `scripts/`: `brew.sh`, `link.sh`, `check.sh`, run by `dot`
+- `.github/workflows/check.yml`: runs checks, linking and macos settings on macos
 
 ## Checks
-- run `make check` before committing: shell syntax, shellcheck for bash, secret scan
+- run `./dot check` before committing: shell syntax, shellcheck for bash, secret scan
 - it needs `shellcheck` and `gitleaks`
 - there is no test suite
 
 ## Rules
 - never commit secrets, work hostnames, account ids or employer-specific config
 - machine-specific values go in untracked files such as `~/.gitconfig.local`
-- don't run `bootstrap.sh`, `make` (except `make check`), `scripts/brew.sh`, `link.sh`, `macos.sh` or `stow` to test a change; they modify the Mac
+- don't run `dot setup|update|brew|link|macos`, the scripts behind them or `stow` to test a change; they modify the Mac
 - ask before adding a package or changing a security setting
 
 ## Colors
