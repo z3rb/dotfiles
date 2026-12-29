@@ -15,3 +15,15 @@ window-save-state = always
 mouse-hide-while-typing = true
 # cmd+` drops down a terminal from any app (needs accessibility permission)
 keybind = global:cmd+grave_accent=toggle_quick_terminal
+# carried over from the old wezterm setup
+font-size = 12
+adjust-cursor-thickness = 1
+adjust-underline-position = 2
+adjust-underline-thickness = 1
+window-padding-balance = true
+# catppuccin macchiato for the parts the theme doesn't cover
+split-divider-color = #494d64
+macos-icon = custom-style
+macos-icon-frame = aluminum
+macos-icon-ghost-color = #cad3f5
+macos-icon-screen-color = #1e2030,#363a4f
