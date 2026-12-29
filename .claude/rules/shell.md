@@ -1,6 +1,7 @@
 ---
 paths:
   - "**/*.sh"
+  - "dot"
   - "**/*.zsh"
   - "**/.zshrc"
   - "**/.zprofile"

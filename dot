@@ -1,0 +1,75 @@
+#!/usr/bin/env zsh
+# one command for this repo. run `dot help` for usage
+set -euo pipefail
+
+REPO="${0:A:h}"
+PROFILE_FILE="$HOME/.config/dotfiles/profile"
+
+usage() {
+  cat <<'USAGE'
+usage: dot <command>
+
+  setup work|play   set up a mac: tools, packages, links, macos settings
+  update            pull, install packages and relink
+  brew [work|play]  install and upgrade packages
+  link              link configs into your home folder
+  macos             apply macos settings
+  check             check scripts and scan for secrets
+USAGE
+}
+
+# put homebrew on PATH for the steps that follow a fresh install
+load_brew() {
+  local brew_bin
+  for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [[ -x "$brew_bin" ]]; then
+      eval "$("$brew_bin" shellenv)"
+      return 0
+    fi
+  done
+}
+
+setup() {
+  local profile="${1:-}"
+  if [[ -z "$profile" && -f "$PROFILE_FILE" ]]; then
+    profile="$(<"$PROFILE_FILE")"
+  fi
+  if [[ "$profile" != (work|play) ]]; then
+    echo "usage: dot setup work|play" >&2
+    return 1
+  fi
+
+  if ! xcode-select -p &>/dev/null; then
+    echo "> Installing Command Line Tools (finish the dialog to continue)..."
+    xcode-select --install
+    until xcode-select -p &>/dev/null; do sleep 10; done
+  fi
+
+  "$REPO/scripts/brew.sh" "$profile"
+  load_brew
+  "$REPO/scripts/link.sh"
+  "$REPO/macos/defaults.sh"
+  echo "> Done. Open a new terminal."
+}
+
+update() {
+  git -C "$REPO" pull --rebase --autostash
+  "$REPO/scripts/brew.sh"
+  load_brew
+  "$REPO/scripts/link.sh"
+  echo "> Updated. Run: exec zsh"
+}
+
+command="${1:-help}"
+(( $# )) && shift
+
+case "$command" in
+  setup) setup "$@" ;;
+  update) update ;;
+  brew) "$REPO/scripts/brew.sh" "$@" ;;
+  link) "$REPO/scripts/link.sh" ;;
+  macos) "$REPO/macos/defaults.sh" ;;
+  check) "$REPO/scripts/check.sh" ;;
+  help|-h|--help) usage ;;
+  *) usage >&2; exit 1 ;;
+esac
