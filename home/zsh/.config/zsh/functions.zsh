@@ -107,9 +107,11 @@ groot() {
 
 gsw() {
   local branch
-  branch="$(git for-each-ref --sort=-committerdate --format='%(refname)' refs/heads refs/remotes/origin |
-    sed -e '/\/HEAD$/d' -e 's#^refs/heads/##' -e 's#^refs/remotes/origin/##' |
-    awk '!seen[$0]++' |
+  # symbolic refs such as origin/HEAD come out as empty lines, which awk drops
+  branch="$(git for-each-ref --sort=-committerdate \
+    --format='%(if)%(symref)%(then)%(else)%(refname)%(end)' refs/heads refs/remotes/origin |
+    sd '^refs/(heads|remotes/origin)/' '' |
+    awk 'NF && !seen[$0]++' |
     fzf --query="${1:-}" --select-1 \
       --preview 'git log --oneline --color=always -15 {} -- 2>/dev/null || git log --oneline --color=always -15 origin/{} --')" || return 1
   echo "> Switching to branch $branch..."
