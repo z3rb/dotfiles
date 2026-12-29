@@ -1,3 +1,10 @@
+awsp() {
+  local profile
+  profile="$(aws configure list-profiles | fzf --query="${1:-}" --select-1)" || return 1
+  export AWS_PROFILE="$profile"
+  echo "> Using AWS profile $AWS_PROFILE"
+}
+
 backup() {
   if (( $# == 0 )); then
     echo "> Usage: backup <file-or-dir> [more...]" >&2
@@ -32,6 +39,12 @@ brewup() {
   brew cleanup
 }
 
+dsh() {
+  local id
+  id="$(docker ps --format '{{.ID}}  {{.Names}}  {{.Image}}' | fzf --query="${1:-}" --select-1)" || return 1
+  docker exec -it "${id%% *}" sh -c 'command -v bash >/dev/null && exec bash || exec sh'
+}
+
 extract() {
   if [[ ! -f "$1" ]]; then
     echo "> Usage: extract <archive>" >&2
@@ -50,11 +63,47 @@ extract() {
   esac
 }
 
+gclean() {
+  git fetch --prune || return 1
+
+  local -a gone
+  gone=(${(f)"$(git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads |
+    awk '$2 == "[gone]" { print $1 }')"})
+  if (( ! ${#gone} )); then
+    echo "> No branches to delete"
+    return 0
+  fi
+
+  echo "> Branches whose remote branch is gone:"
+  local branch
+  for branch in $gone; do
+    git log -1 --format="  $branch: %h %s (%cr)" "$branch" --
+  done
+
+  # force delete, since squash merges don't count as merged
+  if ! read -q "?> Delete them, including any unpushed commits? [y/N] "; then
+    printf '\n'
+    return 1
+  fi
+  printf '\n'
+  git branch -D $gone
+}
+
 groot() {
   local root
   root="$(git rev-parse --show-toplevel)" || return 1
   echo "> Jumping to repository root..."
   cd "$root"
+}
+
+gsw() {
+  local branch
+  branch="$(git for-each-ref --sort=-committerdate --format='%(refname)' refs/heads refs/remotes/origin |
+    sed -e '/\/HEAD$/d' -e 's#^refs/heads/##' -e 's#^refs/remotes/origin/##' |
+    awk '!seen[$0]++' |
+    fzf --query="${1:-}" --select-1 \
+      --preview 'git log --oneline --color=always -15 {} -- 2>/dev/null || git log --oneline --color=always -15 origin/{} --')" || return 1
+  git switch "$branch"
 }
 
 gundo() {
@@ -75,6 +124,19 @@ pathshow() {
 reload() {
   echo "> Restarting shell..."
   exec zsh
+}
+
+whoport() {
+  if [[ "$1" != <-> ]]; then
+    echo "> Usage: whoport <port>" >&2
+    return 1
+  fi
+
+  # without sudo, only your own processes show up
+  lsof -nP -iTCP:"$1" -sTCP:LISTEN || {
+    echo "> Nothing of yours is listening on port $1"
+    return 1
+  }
 }
 
 zipit() {
