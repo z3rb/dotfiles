@@ -20,6 +20,7 @@ Personal dotfiles for setting up new Macs. The repo is public.
 - machine-specific values go in untracked files such as `~/.gitconfig.local`
 - don't run `dot setup|update|brew|link|macos`, the scripts behind them or `stow` to test a change; they modify the Mac
 - ask before adding a package or changing a security setting
+- pin github actions to full commit shas, with the version in a comment
 
 ## Colors
 - use catppuccin macchiato for anything with colors, or the nearest scheme available
