@@ -35,3 +35,8 @@ done
 stow --dir="$STOW_DIR" --target="$HOME" --no-folding --ignore='\.DS_Store' \
   --restow $packages
 echo "> Linked: $packages"
+
+# bat and delta load the catppuccin syntax theme from this cache
+if command -v bat &>/dev/null; then
+  bat cache --build >/dev/null
+fi
