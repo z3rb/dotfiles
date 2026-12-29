@@ -156,13 +156,13 @@ whoport() {
 }
 
 zipit() {
-  local archive="$1"
-  shift
-
-  if [[ -z "$archive" || "$#" -eq 0 ]]; then
+  if (( $# < 2 )); then
     echo "> Usage: zipit <archive> <file-or-dir> [more...]" >&2
     return 1
   fi
+
+  local archive="$1"
+  shift
 
   case "$archive" in
     *.zip) ;;
