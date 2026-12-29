@@ -16,7 +16,7 @@ defaults write com.apple.finder ShowPathbar -bool true
 defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool false
 defaults write com.apple.finder QuitMenuItem -bool true
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
-killall Finder
+killall Finder 2>/dev/null || true
 
 # Screen
 echo "> Setting screen defaults..."
@@ -24,7 +24,7 @@ mkdir -p ${HOME}/Screenshots
 defaults write com.apple.screencapture location -string "${HOME}/Screenshots"
 defaults write com.apple.screensaver askForPassword -int 1
 defaults write com.apple.screensaver askForPasswordDelay -int 0
-killall SystemUIServer
+killall SystemUIServer 2>/dev/null || true
 
 # Dock
 echo "> Setting dock defaults..."
@@ -32,7 +32,7 @@ defaults write com.apple.dock expose-group-apps -bool true
 defaults write com.apple.dock mineffect -string "scale"
 defaults write com.apple.dock orientation -string "left"
 defaults write com.apple.dock show-recents -bool false
-killall Dock
+killall Dock 2>/dev/null || true
 
 # Other
 echo "> Setting other defaults..."

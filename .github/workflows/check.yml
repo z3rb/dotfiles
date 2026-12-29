@@ -1,0 +1,30 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # gitleaks scans history
+      - name: install tools
+        run: brew install shellcheck gitleaks stow
+      - name: check scripts and scan for secrets
+        run: make check
+      - name: link into an empty home folder, twice
+        run: |
+          export HOME="$RUNNER_TEMP/home"
+          mkdir -p "$HOME"
+          make link
+          make link
+          zsh -ic 'whence mkcd && echo shell loaded'
+      - name: apply macos settings
+        run: make macos
