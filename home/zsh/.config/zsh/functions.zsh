@@ -1,8 +1,11 @@
+# every function: check arguments first, print "> Usage: ..." or errors to
+# stderr and return 1, then say what it is about to do with "> ...".
+
 awsp() {
   local profile
   profile="$(aws configure list-profiles | fzf --query="${1:-}" --select-1)" || return 1
+  echo "> Switching to AWS profile $profile..."
   export AWS_PROFILE="$profile"
-  echo "> Using AWS profile $AWS_PROFILE"
 }
 
 backup() {
@@ -19,8 +22,8 @@ backup() {
       echo "> Already exists: $copy" >&2
       return 1
     fi
+    echo "> Backing up $item to $copy..."
     cp -Rp "$item" "$copy" || return 1
-    echo "> Backed up $item to $copy"
   done
 }
 
@@ -42,12 +45,17 @@ brewup() {
 dsh() {
   local id
   id="$(docker ps --format '{{.ID}}  {{.Names}}  {{.Image}}' | fzf --query="${1:-}" --select-1)" || return 1
+  echo "> Opening a shell in ${${=id}[2]}..."
   docker exec -it "${id%% *}" sh -c 'command -v bash >/dev/null && exec bash || exec sh'
 }
 
 extract() {
-  if [[ ! -f "$1" ]]; then
+  if (( $# == 0 )); then
     echo "> Usage: extract <archive>" >&2
+    return 1
+  fi
+  if [[ ! -f "$1" ]]; then
+    echo "> No such file: $1" >&2
     return 1
   fi
 
@@ -64,6 +72,7 @@ extract() {
 }
 
 gclean() {
+  echo "> Checking for branches whose remote branch is gone..."
   git fetch --prune || return 1
 
   local -a gone
@@ -103,6 +112,7 @@ gsw() {
     awk '!seen[$0]++' |
     fzf --query="${1:-}" --select-1 \
       --preview 'git log --oneline --color=always -15 {} -- 2>/dev/null || git log --oneline --color=always -15 origin/{} --')" || return 1
+  echo "> Switching to branch $branch..."
   git switch "$branch"
 }
 
@@ -112,6 +122,11 @@ gundo() {
 }
 
 mkcd() {
+  if (( $# == 0 )); then
+    echo "> Usage: mkcd <dir>" >&2
+    return 1
+  fi
+
   echo "> Jumping to new directory $1..."
   mkdir -p "$1" && cd "$1"
 }
@@ -132,9 +147,10 @@ whoport() {
     return 1
   fi
 
+  echo "> Checking port $1..."
   # without sudo, only your own processes show up
   lsof -nP -iTCP:"$1" -sTCP:LISTEN || {
-    echo "> Nothing of yours is listening on port $1"
+    echo "> Nothing of yours is listening on port $1" >&2
     return 1
   }
 }
@@ -144,7 +160,7 @@ zipit() {
   shift
 
   if [[ -z "$archive" || "$#" -eq 0 ]]; then
-    echo "> Usage: zipit <archive-name.zip> <file-or-dir> [more files...]" >&2
+    echo "> Usage: zipit <archive> <file-or-dir> [more...]" >&2
     return 1
   fi
 
