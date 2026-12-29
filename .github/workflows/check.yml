@@ -18,13 +18,13 @@ jobs:
       - name: install tools
         run: brew install shellcheck gitleaks stow
       - name: check scripts and scan for secrets
-        run: make check
+        run: ./dot check
       - name: link into an empty home folder, twice
         run: |
           export HOME="$RUNNER_TEMP/home"
           mkdir -p "$HOME"
-          make link
-          make link
+          ./dot link
+          ./dot link
           zsh -ic 'whence mkcd && echo shell loaded'
       - name: apply macos settings
-        run: make macos
+        run: ./dot macos

@@ -6,7 +6,7 @@ REPO="${0:A:h:h}"
 STOW_DIR="$REPO/home"
 
 if ! command -v stow &>/dev/null; then
-  echo "stow not found (run: make brew)" >&2
+  echo "stow not found (run: dot brew)" >&2
   exit 1
 fi
 

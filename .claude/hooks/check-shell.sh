@@ -8,7 +8,7 @@ file=$(jq -r '.tool_input.file_path // empty')
 
 case "$file" in
   *.zsh|*/.zshrc|*/.zprofile) shell=zsh ;;
-  *.sh)
+  *.sh|*/dot)
     if head -n 1 "$file" | grep -q zsh; then shell=zsh; else shell=bash; fi ;;
   *) exit 0 ;;
 esac

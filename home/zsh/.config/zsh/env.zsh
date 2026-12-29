@@ -25,3 +25,6 @@ export FZF_DEFAULT_OPTS=" \
 # no official theme: overlay0, a muted gray
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6e738d'
 export EZA_CONFIG_DIR="$HOME/.config/eza"
+
+# run `dot` from anywhere. appended, so graphviz's dot wins if installed
+export PATH="$PATH:${${(%):-%x}:A:h:h:h:h:h}"

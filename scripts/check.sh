@@ -24,7 +24,7 @@ for file in ${(0)"$(git ls-files -z --cached --others --exclude-standard)"}; do
 
   case "$file:t" in
     *.zsh|.zshrc|.zprofile) zsh -n "$file" || failed=1 ;;
-    *.sh)
+    *.sh|dot)
       if [[ "$first_line" == '#!'*zsh* ]]; then
         zsh -n "$file" || failed=1
       else
