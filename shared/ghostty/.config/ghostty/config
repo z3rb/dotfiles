@@ -3,8 +3,15 @@ font-family = FiraCode Nerd Font Mono
 adjust-cell-height = 20%
 cursor-style = bar
 cursor-style-blink = false
-shell-integration-features = no-cursor
+# ssh-* avoids display glitches on servers that don't know ghostty
+shell-integration-features = no-cursor,ssh-env,ssh-terminfo
 background-opacity = 0.9
 background-blur = 10
 # option acts as alt, so fzf option-c works
 macos-option-as-alt = true
+window-padding-x = 10
+window-padding-y = 8
+window-save-state = always
+mouse-hide-while-typing = true
+# cmd+` drops down a terminal from any app (needs accessibility permission)
+keybind = global:cmd+grave_accent=toggle_quick_terminal
