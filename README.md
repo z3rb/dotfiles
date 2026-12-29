@@ -38,6 +38,6 @@ git config --file ~/.gitconfig.local user.email "you@example.com"
 3. run `dot brew && dot link`
 
 ## Machine-specific settings
-Use `~/.zshrc.local` and `~/.gitconfig.local`. Neither is tracked.
+Use `~/.zshrc.local`, `~/.gitconfig.local` and `~/.claude/local.md`. None are tracked.
 
 Existing files in the way of a link are renamed to `*.bak.<timestamp>`.
