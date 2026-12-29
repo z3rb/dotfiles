@@ -20,6 +20,9 @@ Personal dotfiles for setting up new Macs. The repo is public.
 - don't run `bootstrap.sh`, `make` (except `make check`), `scripts/brew.sh`, `link.sh`, `macos.sh` or `stow` to test a change; they modify the Mac
 - ask before adding a package or changing a security setting
 
+## Colors
+- use catppuccin macchiato for anything with colors, or the nearest scheme available
+
 ## Commits
 - conventional commits, all lowercase: `fix: handle gz files in extract`
 - one logical change per commit
