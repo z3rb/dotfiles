@@ -4,7 +4,7 @@
 format = """
 ([\ue0b6](fg:peach)$username$directory[\ue0b4](fg:peach) )\
 ([\ue0b6](fg:yellow)$git_branch$git_status$git_state$git_commit[\ue0b4](fg:yellow) )\
-([\ue0b6](fg:green)$golang$python$rust$nodejs$bun$deno${custom.bash}[\ue0b4](fg:green) )\
+([\ue0b6](fg:green)$golang$python$rust${custom.bash}[\ue0b4](fg:green) )\
 ([\ue0b6](fg:sapphire)$aws$docker_context$terraform[\ue0b4](fg:sapphire) )\
 $status$cmd_duration$line_break$character"""
 
@@ -54,21 +54,6 @@ format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
 [git_state]
 style = "bg:yellow"
 format = '[[ $state( $progress_current/$progress_total) ](fg:crust bg:yellow)]($style)'
-
-[nodejs]
-symbol = "node"
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[bun]
-symbol = "bun"
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[deno]
-symbol = "deno"
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
 
 # starship has no bash module
 [custom.bash]
