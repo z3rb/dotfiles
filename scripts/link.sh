@@ -1,9 +1,9 @@
 #!/usr/bin/env zsh
-# link every stow package in shared/ into $HOME. safe to run again.
+# link every stow package in home/ into $HOME. safe to run again.
 set -euo pipefail
 
 REPO="${0:A:h:h}"
-STOW_DIR="$REPO/shared"
+STOW_DIR="$REPO/home"
 
 if ! command -v stow &>/dev/null; then
   echo "stow not found (run: make brew)" >&2
@@ -13,18 +13,30 @@ fi
 packages=("$STOW_DIR"/*(N/:t))
 stamp="$(date +%Y%m%d%H%M%S)"
 
+# remove links left by earlier layouts, including whole folders such as
+# ~/.config/bat. only links into this repo but outside home/ are touched
+old_paths=(zsh shared .gitconfig .wezterm.lua .config/bat .config/starship.toml)
+for link in "$HOME"/*(ND@) "$HOME"/.config/**/*(ND@); do
+  dest="$(readlink "$link")"
+  [[ "$dest" == /* ]] || dest="${link:h}/$dest"
+  dest="${dest:a}"
+  dest="${dest:h:A}/${dest:t}"
+  [[ "$dest" == "$REPO"/* && "$dest" != "$STOW_DIR"/* ]] || continue
+
+  rel="${dest#$REPO/}"
+  # keep links to other files in the repo that still exist
+  if [[ -e "$link" ]] && ! (( ${old_paths[(I)${rel}]} )) && [[ "$rel" != (zsh|shared)/* ]]; then
+    continue
+  fi
+  rm "$link"
+  echo "> Removed old link $link"
+done
+
 # stow refuses to overwrite real files, so move them aside first
 for package in $packages; do
   for source in "$STOW_DIR/$package"/**/*(.DN); do
     [[ "$source:t" == .DS_Store ]] && continue
     target="$HOME/${source#$STOW_DIR/$package/}"
-
-    # remove links left by the old layout ($REPO/zsh), which now point nowhere
-    if [[ -L "$target" ]]; then
-      dest="$(readlink "$target")"
-      [[ "$dest" == /* ]] || dest="${target:h}/$dest"
-      [[ "${dest:a}" == "$REPO/zsh/"* ]] && rm "$target"
-    fi
 
     [[ -f "$target" && ! -L "$target" && "${target:A}" != "${source:A}" ]] || continue
     mv "$target" "$target.bak.$stamp"
