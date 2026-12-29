@@ -1,3 +1,11 @@
+[core]
+	pager = if command -v delta >/dev/null; then delta; else less; fi
+[interactive]
+	diffFilter = if command -v delta >/dev/null; then delta --color-only; else cat; fi
+[delta]
+	navigate = true
+	line-numbers = true
+	features = catppuccin-macchiato
 [column]
 	ui = auto
 [branch]
@@ -38,4 +46,5 @@
 [stash]
 	showPatch = true
 [include]
+	path = ~/.config/git/catppuccin.gitconfig
 	path = ~/.gitconfig.local
