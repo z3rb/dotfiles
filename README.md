@@ -24,6 +24,9 @@ git config --file ~/.gitconfig.local user.email "you@example.com"
 | `dot macos` | apply macOS settings |
 | `dot check` | check scripts and scan for secrets |
 
+## Commit hooks
+`dot setup` and `dot update` turn on [pre-commit](https://pre-commit.com) for this repo. It scans for secrets, runs `dot check`, tidies whitespace, checks config files and commit messages, and blocks commits on `main`. Run everything by hand with `pre-commit run --all-files`.
+
 ## Layout
 | Path | Contents |
 |---|---|

@@ -14,6 +14,7 @@ Personal dotfiles for setting up new Macs. The repo is public.
 ## Checks
 - run `./dot check` before committing: shell syntax, shellcheck for bash, secret scan
 - it needs `shellcheck` and `gitleaks`
+- commit hooks in `.pre-commit-config.yaml` run it and more; don't skip them with `--no-verify`
 - there is no test suite
 
 ## Rules
