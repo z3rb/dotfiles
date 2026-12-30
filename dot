@@ -29,6 +29,13 @@ load_brew() {
   done
 }
 
+# turn on the commit hooks for this repo
+install_hooks() {
+  command -v pre-commit &>/dev/null || return 0
+  (cd "$REPO" && pre-commit install >/dev/null)
+  echo "> Commit hooks are on"
+}
+
 setup() {
   local profile="${1:-}"
   if [[ -z "$profile" && -f "$PROFILE_FILE" ]]; then
@@ -48,6 +55,7 @@ setup() {
   "$REPO/scripts/brew.sh" "$profile"
   load_brew
   "$REPO/scripts/link.sh"
+  install_hooks
   "$REPO/macos/defaults.sh"
   echo "> Done. Open a new terminal."
 }
@@ -57,6 +65,7 @@ update() {
   "$REPO/scripts/brew.sh"
   load_brew
   "$REPO/scripts/link.sh"
+  install_hooks
   echo "> Updated. Run: exec zsh"
 }
 

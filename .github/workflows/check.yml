@@ -18,10 +18,12 @@ jobs:
       # homebrew gives the same tool versions a mac gets
       - name: install tools
         run: |
-          /home/linuxbrew/.linuxbrew/bin/brew install zsh shellcheck gitleaks stow
+          /home/linuxbrew/.linuxbrew/bin/brew install zsh shellcheck gitleaks stow pre-commit
           echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
-      - name: check scripts and scan for secrets
-        run: ./dot check
+      - name: run the commit hooks on every file
+        run: pre-commit run --all-files --show-diff-on-failure
+        env:
+          SKIP: no-commit-to-branch
       - name: link into an empty home folder, twice
         run: |
           export HOME="$RUNNER_TEMP/home"
