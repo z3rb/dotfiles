@@ -1,7 +1,7 @@
 [core]
-	pager = if command -v delta >/dev/null; then delta; else less; fi
+	pager = "if command -v delta >/dev/null; then delta; else less; fi"
 [interactive]
-	diffFilter = if command -v delta >/dev/null; then delta --color-only; else cat; fi
+	diffFilter = "if command -v delta >/dev/null; then delta --color-only; else cat; fi"
 [delta]
 	navigate = true
 	line-numbers = true
