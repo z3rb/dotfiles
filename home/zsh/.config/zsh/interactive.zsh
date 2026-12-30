@@ -5,7 +5,7 @@ SAVEHIST=1000000
 
 setopt appendhistory
 setopt extendedhistory
-setopt hist_ignore_dups
+setopt hist_ignore_all_dups
 setopt hist_ignore_space
 setopt hist_reduce_blanks
 setopt hist_verify
@@ -17,12 +17,26 @@ setopt share_history
 
 # Completions
 autoload -Uz compinit && compinit
+# ignore case, and pick from a menu with the arrow keys
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+zstyle ':completion:*' menu select
+# selected entry in catppuccin macchiato: text on surface1
+zstyle ':completion:*' list-colors 'ma=48;2;73;77;100;38;2;202;211;245'
 command -v ruff > /dev/null 2>&1 && eval "$(ruff generate-shell-completion zsh)"
 command -v uv > /dev/null 2>&1 && eval "$(uv generate-shell-completion zsh)"
 command -v zoxide > /dev/null 2>&1 && eval "$(zoxide init zsh)"
 
 # fzf: ctrl-r history, ctrl-t files, alt-c cd. after compinit so it keeps tab
 command -v fzf > /dev/null 2>&1 && source <(fzf --zsh)
+
+# up and down search history for what's already typed. these widget names are
+# ones zsh-autosuggestions knows to clear its suggestion on
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+for key in '^[[A' '^[OA'; do bindkey "$key" up-line-or-beginning-search; done
+for key in '^[[B' '^[OB'; do bindkey "$key" down-line-or-beginning-search; done
+unset key
 
 # man pages through bat. here, not exports.zsh, so homebrew is on PATH
 command -v bat > /dev/null 2>&1 && export MANPAGER="bat -plman"
